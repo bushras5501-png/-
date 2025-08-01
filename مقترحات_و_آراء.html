@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مقترحات وآراء</title>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fcf8ff;
+            padding: 2rem;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            background: #ffffff;
+            padding: 2rem;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        textarea, input[type="text"], button {
+            width: 100%;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #8e44ad;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #732d91;
+        }
+        h1 {
+            color: #732d91;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📩 مقترحات وآراء الطالبات</h1>
+        <p>شاركي بمقترح أو رأي لتحسين تجربة التعلم مع رُوح:</p>
+        <form onsubmit="submitForm(); return false;">
+            <input type="text" id="name" placeholder="اسمك (اختياري)">
+            <textarea id="suggestion" rows="5" placeholder="اكتبي اقتراحك أو رأيك هنا..."></textarea>
+            <button type="submit">إرسال</button>
+        </form>
+        <p id="thankyou" style="margin-top: 1rem; color: green;"></p>
+    </div>
+    <script>
+        function submitForm() {
+            const name = document.getElementById('name').value;
+            const suggestion = document.getElementById('suggestion').value;
+            if (suggestion.trim() === '') {
+                alert('يرجى كتابة المقترح أو الرأي قبل الإرسال.');
+                return;
+            }
+            document.getElementById('thankyou').innerText = 'شكرًا لمشاركتكِ! سيتم النظر في مقترحكِ بكل اهتمام.';
+            document.getElementById('name').value = '';
+            document.getElementById('suggestion').value = '';
+        }
+    </script>
+</body>
+</html>

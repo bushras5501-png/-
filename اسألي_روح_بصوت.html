@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>اسألي روح - بصوت</title>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fffdf8;
+            padding: 2rem;
+            text-align: center;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: auto;
+            padding: 2rem;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, button {
+            font-family: inherit;
+            font-size: 1.1rem;
+            padding: 0.7rem;
+            width: 90%;
+            margin-top: 1rem;
+            border-radius: 8px;
+        }
+        button {
+            background-color: #8e44ad;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #732d91;
+        }
+        #answer {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            background-color: #f3f0f9;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+        footer {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>اسألي روح</h1>
+        <p>اكتبي سؤالك، ودعي رُوح تُجيبك بالصوت والنص.</p>
+        <input type="text" id="question" placeholder="مثال: ما عمل اسم الفاعل؟">
+        <button onclick="answerQuestion()">اسألي روح</button>
+        <div id="answer"></div>
+    </div>
+    <footer>بإشراف: الأستاذة بشرة الجلندانية – معلمة اللغة العربية بسلطنة عُمان</footer>
+
+    <script>
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ar-SA';
+            utterance.pitch = 1;
+            utterance.rate = 0.92;
+            speechSynthesis.speak(utterance);
+        }
+
+        function answerQuestion() {
+            const q = document.getElementById("question").value.trim();
+            const answerBox = document.getElementById("answer");
+            let answer = "";
+
+            if (q.includes("اسم الفاعل")) {
+                answer = "اسم الفاعل يدل على من قام بالفعل، ويعمل عمل فعله إذا كان مقترنًا بأل أو مسبوقًا بمبتدأ.";
+            } else if (q.includes("اسم المفعول")) {
+                answer = "اسم المفعول يدل على من وقع عليه الفعل، ويعمل بشرط اقترانه بأل أو الإضافة.";
+            } else if (q.includes("الصفة المشبهة")) {
+                answer = "الصفة المشبهة صفة ثابتة مشتقة من فعل لازم، وتعمل على رفع الفاعل في الجملة.";
+            } else if (q.includes("صيغ المبالغة")) {
+                answer = "صيغ المبالغة تدل على كثرة الفعل، مثل: غفور، شكور. وتعمل عمل اسم الفاعل بشروط.";
+            } else if (q.includes("اسم التفضيل")) {
+                answer = "اسم التفضيل يدل على أن شيئين اشتركا في صفة وزاد أحدهما على الآخر، مثل: أفضل، أعظم.";
+            } else {
+                answer = "سؤالك رائع! ولكن لم أتعلم إجابته بعد. سأطلب من الأستاذة بشرة إضافته قريبًا.";
+            }
+
+            answerBox.textContent = answer;
+            speak(answer);
+        }
+    </script>
+</body>
+</html>
